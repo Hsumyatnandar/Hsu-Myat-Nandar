@@ -113,15 +113,6 @@ section{padding:64px 84px 56px}
 .tl-entry ul{margin:0;padding-left:18px}
 .tl-entry li{font-style:italic;margin:7px 0}
 
-/* ---------- Projects ---------- */
-.filter-pill{display:flex;justify-content:center;margin:38px auto 8px}
-.filter-pill-inner{display:inline-flex;background:#fff;border-radius:999px;padding:8px 10px;gap:2px;box-shadow:0 2px 12px rgba(18,60,87,.06);flex-wrap:wrap;justify-content:center}
-.filter-pill button{border:0;background:transparent;cursor:pointer;font-style:italic;font-weight:600;font-size:.9rem;color:var(--muted);padding:8px 18px;border-radius:999px;min-height:40px;text-transform:uppercase;letter-spacing:.03em}
-.filter-pill button.active{color:var(--blue-dark)}
-.projects-empty{background:#fff;border:2px dashed var(--baby);border-radius:14px;padding:48px 30px;text-align:center;margin-top:30px}
-.projects-empty h3{font-style:italic;font-weight:700;color:var(--blue-deep);font-size:1.3rem;margin:0 0 8px}
-.projects-empty p{font-style:italic;color:var(--muted);margin:0 auto;max-width:52ch}
-
 /* ---------- Beyond / strengths ---------- */
 .strengths-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-top:26px}
 .strengths-item{padding:16px 0;border-top:1px solid var(--line);font-style:italic}
@@ -218,7 +209,6 @@ footer{padding:26px 84px 36px;color:var(--muted);font-size:.9rem;font-style:ital
     <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5"/></svg>About</a>
     <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h10"/></svg>Skills</a>
     <a href="#resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>Resume</a>
-    <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 4v16"/></svg>Projects</a>
     <a href="#beyond"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 4v16"/></svg>Beyond The Career</a>
     <a href="#reference"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>reference</a>
     <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>Contact</a>
@@ -351,26 +341,8 @@ footer{padding:26px 84px 36px;color:var(--muted);font-size:.9rem;font-style:ital
     </div>
   </section>
 
-  <!-- ============ PROJECTS ============ -->
-  <section id="projects" class="sec-alt">
-    <h2 class="sec-title">Projects</h2>
-    <p class="sec-intro">Selected work from my studies and coursework, built with HTML5, CSS3, JavaScript and design tools such as Figma and Canva over the course of my HND and BSc.</p>
-    <div class="filter-pill" role="group" aria-label="Project categories">
-      <div class="filter-pill-inner">
-        <button type="button" class="active">All</button>
-        <button type="button">Testing</button>
-        <button type="button">Web</button>
-        <button type="button">Design</button>
-      </div>
-    </div>
-    <div class="projects-empty">
-      <h3>Projects coming soon</h3>
-      <p>This section is being prepared — my projects will be added here from my university assignment files.</p>
-    </div>
-  </section>
-
   <!-- ============ BEYOND THE CAREER ============ -->
-  <section id="beyond">
+  <section id="beyond" class="sec-alt">
     <h2 class="sec-title">Beyond The Career</h2>
     <p class="sec-intro">In my previous role I worked from test cases and checklists, and I wrote down what I found so that other people could follow it. This is how I approach my work, in testing and beyond.</p>
     <div class="strengths-list">
@@ -389,7 +361,7 @@ footer{padding:26px 84px 36px;color:var(--muted);font-size:.9rem;font-style:ital
   </section>
 
   <!-- ============ REFERENCE PROFILES ============ -->
-  <section id="reference" class="sec-alt">
+  <section id="reference">
     <h2 class="sec-title">Reference Profiles</h2>
     <p class="sec-intro">Where to find me and this portfolio online.</p>
     <div class="ref-grid">
@@ -409,7 +381,7 @@ footer{padding:26px 84px 36px;color:var(--muted);font-size:.9rem;font-style:ital
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section id="contact">
+  <section id="contact" class="sec-alt">
     <h2 class="sec-title">Contact</h2>
     <p class="contact-tag">I am looking for my next role in Manchester!</p>
     <p class="sec-intro">If you have a suitable vacancy for a software tester, junior developer or junior designer, please get in touch through my profiles below. My full CV is available on request. You can also copy the short summary below to use in an application.</p>
@@ -480,12 +452,6 @@ footer{padding:26px 84px 36px;color:var(--muted);font-size:.9rem;font-style:ital
     }, {threshold:.35});
     bars.forEach(function(b){ io.observe(b); });
   } else { bars.forEach(fill); }
-
-  // Project filter pill (projects are added later from assignment files)
-  var pillBtns=document.querySelectorAll('.filter-pill button');
-  pillBtns.forEach(function(b){ b.addEventListener('click', function(){
-    pillBtns.forEach(function(x){ x.classList.remove('active'); }); b.classList.add('active');
-  }); });
 
   // Back to top
   var toTop=document.getElementById('toTop');
